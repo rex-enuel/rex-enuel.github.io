@@ -45,5 +45,10 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
+# Claude Code
+.claude/
+.superpowers/
+.agents/
+
 # worktrees
 .worktrees/

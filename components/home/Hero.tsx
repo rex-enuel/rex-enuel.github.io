@@ -15,12 +15,25 @@ export function Hero() {
       .from('.hero-role', { y: 30, opacity: 0, duration: 0.6 }, '-=0.3')
       .from('.hero-tagline', { y: 30, opacity: 0, duration: 0.6 }, '-=0.2')
       .from('.hero-cta', { y: 30, opacity: 0, duration: 0.6 }, '-=0.2')
-      .from('.hero-scroll', { y: 20, opacity: 0, duration: 0.6 }, '-=0.1');
+      .from('.hero-scroll', { y: 20, opacity: 0, duration: 0.6 }, '-=0.1')
+      .from('.hero-bg-image', { scale: 1.1, opacity: 0, duration: 1.5, delay: 0.3 });
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20">
-      <div className="max-w-7xl w-full text-center">
+    <section className="relative min-h-screen flex flex-col justify-center items-center px-6 pt-20 overflow-hidden">
+      {/* Background portrait behind Emmanuel Okechukwu (dennissnellenberg.com style) */}
+      <div className="absolute inset-0 z-0">
+        <div
+          className="hero-bg-image w-full h-full"
+          style={{
+            backgroundImage: 'url(/assets/emmanuel-bg.webp)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            filter: 'brightness(0.6) contrast(1.1)',
+          }}
+        />
+      </div>
+      <div className="relative z-10 max-w-7xl w-full text-center">
         <div className="relative h-32 md:h-48 mb-8">
           <GreetingRotator className="hero-greeting" />
         </div>

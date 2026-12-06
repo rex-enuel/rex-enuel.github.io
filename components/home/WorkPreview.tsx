@@ -83,7 +83,6 @@ export function WorkPreview() {
                 title={project.title}
                 subtitle={`${project.location} • ${project.year}`}
                 variant="featured"
-                href={`/work/${project.slug}`}
                 className="work-preview-card"
               >
                 <div className="flex flex-wrap gap-2 mt-4">

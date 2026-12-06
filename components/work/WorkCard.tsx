@@ -17,7 +17,6 @@ export function WorkCard({ project, variant = 'featured' }: WorkCardProps) {
         title={project.title}
         subtitle={`${project.location} • ${project.year}`}
         variant={variant}
-        href={`/work/${project.slug}`}
         className="work-card"
       >
         <div className="flex flex-wrap gap-2 mt-4">

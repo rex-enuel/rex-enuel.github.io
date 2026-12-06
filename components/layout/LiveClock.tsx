@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react';
 
 export function LiveClock() {
   const [time, setTime] = useState('');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     const update = () => {
       setTime(
         new Intl.DateTimeFormat('en-NG', {
@@ -21,6 +23,10 @@ export function LiveClock() {
     const interval = setInterval(update, 1000);
     return () => clearInterval(interval);
   }, []);
+
+  if (!mounted) {
+    return <time className="font-mono text-xs text-muted tabular-nums" dateTime="">--:--:-- WAT</time>;
+  }
 
   return (
     <time className="font-mono text-xs text-muted tabular-nums" dateTime={new Date().toISOString()}>
