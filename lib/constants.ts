@@ -20,12 +20,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const SERVICE_OPTIONS: ServiceOption[] = [
-  { value: 'web-app', label: 'Web App' },
-  { value: 'saas', label: 'SaaS Platform' },
-  { value: 'dashboard', label: 'Dashboard' },
-  { value: 'api', label: 'API Development' },
-  { value: 'security-audit', label: 'Security Audit' },
-  { value: 'other', label: 'Other' },
+  { value: 'Web App', label: 'Web App' },
+  { value: 'SaaS Platform', label: 'SaaS Platform' },
+  { value: 'Dashboard', label: 'Dashboard' },
+  { value: 'API Development', label: 'API Development' },
+  { value: 'Security Audit', label: 'Security Audit' },
+  { value: 'Other', label: 'Other' },
 ];
 
 export const CONTACT_EMAIL = 'emmanuel@example.com';
