@@ -5,11 +5,12 @@ import { gsap } from 'gsap';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
   magnetic?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ children, variant = 'primary', magnetic = true, className = '', style, onMouseEnter, onMouseLeave, onMouseMove, ...props }, ref) => {
+  ({ children, variant = 'primary', size = 'md', magnetic = true, className = '', style, onMouseEnter, onMouseLeave, onMouseMove, ...props }, ref) => {
     const btnRef = useRef<HTMLButtonElement>(null);
 
     useImperativeHandle(ref, () => btnRef.current as HTMLButtonElement);
@@ -32,7 +33,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       onMouseLeave?.(e);
     };
 
-    const base = 'relative inline-flex items-center justify-center font-mono text-sm px-6 py-3 transition-colors duration-300';
+    const sizes = {
+    sm: 'text-xs px-4 py-2',
+    md: 'text-sm px-6 py-3',
+    lg: 'text-base px-8 py-4',
+  };
+
+  const base = `relative inline-flex items-center justify-center font-mono ${sizes[size]} transition-colors duration-300`;
     const variants = {
       primary: 'bg-accent text-base hover:bg-accent/80',
       secondary: 'border border-accent text-accent hover:bg-accent/10',
