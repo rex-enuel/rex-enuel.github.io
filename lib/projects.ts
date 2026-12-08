@@ -55,6 +55,42 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://example.com',
     featured: false,
   },
+  {
+    slug: 'hillcrest-college',
+    title: 'Hillcrest College',
+    role: 'Design & Development',
+    credits: { design: 'Emmanuel Okechukwu', development: 'Emmanuel Okechukwu' },
+    location: 'Lagos, Nigeria',
+    year: 2025,
+    client: 'Hillcrest College',
+    services: ['Web App', 'Dashboard', 'CMS'],
+    images: [
+      '/assets/projects/hillcrest/desktop.svg',
+      '/assets/projects/hillcrest/mobile.svg',
+      '/assets/projects/hillcrest/detail1.svg',
+      '/assets/projects/hillcrest/detail2.svg',
+    ],
+    liveUrl: 'https://hillcrestcollege.example.com',
+    featured: true,
+  },
+  {
+    slug: 'springfield-school',
+    title: 'Springfield School',
+    role: 'Design & Development',
+    credits: { design: 'Emmanuel Okechukwu', development: 'Emmanuel Okechukwu' },
+    location: 'Lagos, Nigeria',
+    year: 2025,
+    client: 'Springfield School',
+    services: ['Web App', 'Dashboard', 'CMS'],
+    images: [
+      '/assets/projects/springfield/desktop.svg',
+      '/assets/projects/springfield/mobile.svg',
+      '/assets/projects/springfield/detail1.svg',
+      '/assets/projects/springfield/detail2.svg',
+    ],
+    liveUrl: 'https://springfieldschool.example.com',
+    featured: true,
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

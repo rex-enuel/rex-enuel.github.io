@@ -25,7 +25,7 @@ export function ContactHero() {
         <div className="relative h-32 md:h-48 mb-8">
           <span className="contact-hero-greeting font-mono text-sm text-accent">Get in Touch</span>
         </div>
-        <h1 className="contact-hero-title font-heading text-5xl md:text-7xl lg:text-9xl font-light tracking-tight mb-6">
+        <h1 className="contact-hero-title font-heading text-5xl md:text-7xl lg:text-9xl font-light tracking-tight mb-6 text-accent">
           Contact
         </h1>
         <p className="contact-hero-tagline text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed">

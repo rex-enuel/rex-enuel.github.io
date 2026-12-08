@@ -3,6 +3,7 @@
 import { useGSAP } from '@gsap/react';
 import { gsap } from 'gsap';
 import { useRef } from 'react';
+import Image from 'next/image';
 
 export function Bio() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -26,6 +27,17 @@ export function Bio() {
         duration: 0.6,
         ease: 'power3.out',
         stagger: 0.1,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+        },
+      });
+
+      gsap.from('.bio-portrait', {
+        y: 40,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top 80%',
@@ -79,6 +91,16 @@ export function Bio() {
                 Building digital experiences that are secure by design and beautiful by
                 nature.
               </p>
+            </div>
+            <div className="bio-portrait mt-12 relative aspect-[3/4] overflow-hidden rounded-lg bg-white/5 border border-white/10">
+              <Image
+                src="/assets/emmanuel-bg.webp"
+                alt="Emmanuel Okechukwu - Full portrait"
+                fill
+                className="object-cover object-center scale-105"
+                sizes="(max-width: 768px) 100vw, 33vw"
+                priority
+              />
             </div>
           </div>
         </div>

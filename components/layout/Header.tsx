@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { LiveClock } from './LiveClock';
+import { ThemeToggle } from './ThemeToggle';
 
 export function Header() {
   const navLinks = [
@@ -15,7 +16,7 @@ export function Header() {
         <Link href="/" className="font-heading text-xl font-medium" aria-label="Emmanuel Okechukwu - Home">
           Emmanuel Okechukwu
         </Link>
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-8 mx-auto">
           {navLinks.map(link => (
             <li key={link.href}>
               <Link
@@ -29,6 +30,7 @@ export function Header() {
         </ul>
         <div className="flex items-center gap-4">
           <LiveClock />
+          <ThemeToggle />
         </div>
       </nav>
     </header>

@@ -13,8 +13,37 @@ import { getAllProjects } from '@/lib/projects';
 import { SERVICE_OPTIONS } from '@/lib/constants';
 import { Project } from '@/lib/types';
 import { Button } from '@/components/ui/Button';
+import Image from 'next/image';
 
 type CategoryFilter = 'all' | 'design' | 'development';
+
+interface GitHubProject {
+  slug: string;
+  title: string;
+  description: string;
+  repoUrl: string;
+  image: string;
+  technologies: string[];
+}
+
+const GITHUB_PROJECTS: GitHubProject[] = [
+  {
+    slug: 'hillcrest-college',
+    title: 'Hillcrest College',
+    description: 'A comprehensive school management platform with student portals, fee management, and academic tracking.',
+    repoUrl: 'https://github.com/rex-enuel/hillcrest-college',
+    image: '/assets/projects/hillcrest/desktop.svg',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Prisma', 'PostgreSQL'],
+  },
+  {
+    slug: 'springfield-school',
+    title: 'Springfield School',
+    description: 'Modern school website with admissions portal, event management, and parent communication system.',
+    repoUrl: 'https://github.com/rex-enuel/springfield-school',
+    image: '/assets/projects/springfield/desktop.svg',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Sanity CMS', 'Vercel'],
+  },
+];
 
 export default function WorkPage() {
   const allProjects = getAllProjects();
@@ -27,6 +56,7 @@ export default function WorkPage() {
   const [sortBy, setSortBy] = useState<'year' | 'title'>('year');
 
   const pageRef = useRef<HTMLDivElement>(null);
+  const githubSectionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const ctx = gsap.context(() => {
@@ -43,6 +73,29 @@ export default function WorkPage() {
         duration: 0.6,
         ease: 'power3.out',
         delay: 0.2,
+      });
+
+      gsap.from('.github-projects-header', {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: githubSectionRef.current,
+          start: 'top 80%',
+        },
+      });
+
+      gsap.from('.github-project-card', {
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: githubSectionRef.current,
+          start: 'top 80%',
+        },
       });
     }, pageRef);
 
@@ -233,6 +286,74 @@ export default function WorkPage() {
                 <ProjectList projects={filteredProjects} />
               )}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GitHub Project Snapshots Section */}
+      <section ref={githubSectionRef} className="px-6 py-16 border-t border-white/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="github-projects-header mb-12">
+            <h2 className="font-heading text-3xl md:text-4xl font-light tracking-tight mb-4">
+              GitHub Project Snapshots
+            </h2>
+            <p className="font-mono text-sm text-muted max-w-2xl">
+              Open-source and client projects hosted on GitHub. Click to view repositories.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {GITHUB_PROJECTS.map((project) => (
+              <article
+                key={project.slug}
+                className="github-project-card group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden transition-all duration-500 hover:border-accent/50 hover:shadow-[0_0_40px_rgba(0,255,255,0.1)]"
+              >
+                <div className="relative aspect-video overflow-hidden">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} - Desktop preview`}
+                    fill
+                    className="object-cover object-center scale-100 group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-base/90 via-base/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+
+                <div className="p-6">
+                  <h3 className="font-heading text-xl font-light tracking-tight mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="font-body text-white/70 text-sm mb-4 line-clamp-3">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-mono text-xs px-2 py-1 bg-white/5 border border-white/10 rounded-full text-white/60"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-sm text-accent hover:text-accent/70 transition-colors"
+                  >
+                    View on GitHub
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -14,6 +14,7 @@ export function Hero() {
       .from('.hero-name', { y: 40, opacity: 0, duration: 0.8 }, '-=0.4')
       .from('.hero-role', { y: 30, opacity: 0, duration: 0.6 }, '-=0.3')
       .from('.hero-tagline', { y: 30, opacity: 0, duration: 0.6 }, '-=0.2')
+      .from('.hero-location', { y: 30, opacity: 0, duration: 0.6 }, '-=0.1')
       .from('.hero-cta', { y: 30, opacity: 0, duration: 0.6 }, '-=0.2')
       .from('.hero-scroll', { y: 20, opacity: 0, duration: 0.6 }, '-=0.1')
       .from('.hero-bg-image', { scale: 1.1, opacity: 0, duration: 1.5, delay: 0.3 });
@@ -28,7 +29,7 @@ export function Hero() {
           style={{
             backgroundImage: 'url(/assets/emmanuel-bg.webp)',
             backgroundSize: 'cover',
-            backgroundPosition: 'center',
+            backgroundPosition: 'center 30%', /* Pulled back to show full face */
             filter: 'brightness(0.6) contrast(1.1)',
           }}
         />
@@ -40,8 +41,11 @@ export function Hero() {
         <h1 className="hero-name font-heading text-5xl md:text-7xl lg:text-9xl font-light tracking-tight mb-6">
           Emmanuel Okechukwu
         </h1>
-        <p className="hero-role font-mono text-lg md:text-xl text-accent mb-8">
-          Creative Developer &amp; Cyber Security Analyst
+        <p className="hero-role font-mono text-lg md:text-xl text-accent mb-4">
+          Cyber Security Analyst, Network Administrator, and AI Practitioner
+        </p>
+        <p className="hero-location font-mono text-sm md:text-base text-white/60 mb-8">
+          Available globally
         </p>
         <p className="hero-tagline text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed">
           Building secure, beautiful web applications and SaaS platforms from Lagos.

@@ -35,6 +35,7 @@ export function ContactForm() {
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const formRef = useRef<HTMLFormElement>(null);
   const stepRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const steps: { key: Step; label: string }[] = [
     { key: 1, label: 'Name' },
@@ -52,7 +53,14 @@ export function ContactForm() {
         duration: 0.5,
         ease: 'power3.out',
       });
-    }, stepRef);
+
+      gsap.from('.contact-form-container', {
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+      });
+    }, containerRef);
     return () => ctx.revert();
   }, [step]);
 
@@ -224,50 +232,54 @@ export function ContactForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="w-full max-w-md mx-auto">
-      <div className="flex items-center justify-between mb-8 font-mono text-xs text-white/50">
-        {steps.map((s) => (
-          <span
-            key={s.key}
-            className={`px-3 py-1 rounded-full transition-colors ${
-              s.key === step
-                ? 'bg-accent text-black font-medium'
-                : s.key < step
-                ? 'bg-white/10 text-white/70'
-                : 'bg-white/5 text-white/30'
-            }`}
-          >
-            {s.label}
-          </span>
-        ))}
-      </div>
+    <div ref={containerRef} className="contact-form-container w-full max-w-md mx-auto">
+      <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 md:p-12">
+        <form ref={formRef} onSubmit={handleSubmit} className="w-full">
+          <div className="flex items-center justify-between mb-8 font-mono text-xs text-white/50">
+            {steps.map((s) => (
+              <span
+                key={s.key}
+                className={`px-3 py-1 rounded-full transition-colors ${
+                  s.key === step
+                    ? 'bg-accent text-black font-medium'
+                    : s.key < step
+                    ? 'bg-white/10 text-white/70'
+                    : 'bg-white/5 text-white/30'
+                }`}
+              >
+                {s.label}
+              </span>
+            ))}
+          </div>
 
-      <div ref={stepRef} className="mb-8">
-        {renderStep()}
-      </div>
+          <div ref={stepRef} className="mb-8">
+            {renderStep()}
+          </div>
 
-      <div className="flex justify-between">
-        {step > 1 && (
-          <Button type="button" variant="ghost" onClick={handleBack}>
-            Back
-          </Button>
-        )}
-        {step < 5 ? (
-          <Button type="button" variant="primary" onClick={handleNext} disabled={!validateStep() || isSubmitting}>
-            Next
-          </Button>
-        ) : (
-          <Button type="submit" variant="primary" disabled={isSubmitting}>
-            {isSubmitting ? 'Sending...' : 'Send Message'}
-          </Button>
-        )}
-      </div>
+          <div className="flex justify-between">
+            {step > 1 && (
+              <Button type="button" variant="ghost" onClick={handleBack}>
+                Back
+              </Button>
+            )}
+            {step < 5 ? (
+              <Button type="button" variant="primary" onClick={handleNext} disabled={!validateStep() || isSubmitting}>
+                Next
+              </Button>
+            ) : (
+              <Button type="submit" variant="primary" disabled={isSubmitting}>
+                {isSubmitting ? 'Sending...' : 'Send Message'}
+              </Button>
+            )}
+          </div>
 
-      {submitStatus === 'error' && (
-        <p className="font-mono text-xs text-red-400 mt-4 text-center">
-          Failed to send message. Please try again.
-        </p>
-      )}
-    </form>
+          {submitStatus === 'error' && (
+            <p className="font-mono text-xs text-red-400 mt-4 text-center">
+              Failed to send message. Please try again.
+            </p>
+          )}
+        </form>
+      </div>
+    </div>
   );
 }

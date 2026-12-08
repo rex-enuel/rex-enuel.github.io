@@ -29,7 +29,7 @@ export const SERVICE_OPTIONS: ServiceOption[] = [
 ];
 
 export const CONTACT_EMAIL = 'emmanuel@example.com';
-export const CONTACT_PHONE = '+234 800 000 0000';
+export const CONTACT_PHONE = '07047145072';
 export const BUSINESS_NAME = 'Emmanuel Okechukwu';
 export const BUSINESS_COUNTRY = 'Nigeria';
 export const TIMEZONE = 'Africa/Lagos';
